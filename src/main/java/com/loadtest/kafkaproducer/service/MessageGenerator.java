@@ -3,8 +3,8 @@ package com.loadtest.kafkaproducer.service;
 import java.util.concurrent.atomic.AtomicLong;
 
 import org.apache.kafka.clients.producer.ProducerRecord;
-import com.loadtest.kafkaproducer.DTO.MessagePart;
-import com.loadtest.kafkaproducer.DTO.MessageRequest;
+import com.itextos.beacon.commonlib.message.MessagePart;
+import com.itextos.beacon.commonlib.message.MessageRequest;
 import com.loadtest.kafkaproducer.constants.MiddlewareConstant;
 
 public final class MessageGenerator {

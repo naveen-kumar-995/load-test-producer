@@ -1,4 +1,4 @@
-package com.loadtest.kafkaproducer.serializer;
+package com.itextos.beacon.commonlib.message.serialize;
 
 import java.io.ByteArrayOutputStream;
 import java.io.ObjectOutputStream;

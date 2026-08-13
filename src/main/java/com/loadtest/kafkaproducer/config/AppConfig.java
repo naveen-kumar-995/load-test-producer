@@ -3,8 +3,8 @@ package com.loadtest.kafkaproducer.config;
 import java.util.Properties;
 
 import org.apache.kafka.clients.producer.ProducerConfig;
-import com.loadtest.kafkaproducer.serializer.KeySerializer;
-import com.loadtest.kafkaproducer.serializer.ValueSerializer;
+import com.itextos.beacon.commonlib.message.serialize.KeySerializer;
+import com.itextos.beacon.commonlib.message.serialize.ValueSerializer;
 
 public final class AppConfig {
 

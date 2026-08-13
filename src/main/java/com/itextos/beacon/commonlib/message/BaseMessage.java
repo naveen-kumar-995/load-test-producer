@@ -1,4 +1,4 @@
-package com.loadtest.kafkaproducer.DTO;
+package com.itextos.beacon.commonlib.message;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

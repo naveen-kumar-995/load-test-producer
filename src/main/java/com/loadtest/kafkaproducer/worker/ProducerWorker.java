@@ -3,12 +3,11 @@ package com.loadtest.kafkaproducer.worker;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
-import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.loadtest.kafkaproducer.DTO.ProducerRequest;
+import com.itextos.beacon.commonlib.message.ProducerRequest;
 import com.loadtest.kafkaproducer.constants.ProducerStatus;
 import com.loadtest.kafkaproducer.service.MessageGenerator;
 import com.loadtest.kafkaproducer.service.ProducerService;

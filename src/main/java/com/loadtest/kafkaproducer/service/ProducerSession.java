@@ -6,9 +6,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
-import org.apache.kafka.clients.producer.KafkaProducer;
-
-import com.loadtest.kafkaproducer.DTO.ProducerRequest;
+import com.itextos.beacon.commonlib.message.ProducerRequest;
 import com.loadtest.kafkaproducer.config.AppConfig;
 import com.loadtest.kafkaproducer.constants.ProducerStatus;
 import com.loadtest.kafkaproducer.worker.ProducerWorker;

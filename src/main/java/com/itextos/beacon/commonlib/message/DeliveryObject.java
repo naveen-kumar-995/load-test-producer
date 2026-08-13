@@ -1,4 +1,4 @@
-package com.loadtest.kafkaproducer.DTO;
+package com.itextos.beacon.commonlib.message;
 
 import java.util.Date;
 
@@ -7,7 +7,6 @@ import org.slf4j.LoggerFactory;
 import com.loadtest.kafkaproducer.constants.DateTimeFormat;
 import com.loadtest.kafkaproducer.constants.InterfaceGroup;
 import com.loadtest.kafkaproducer.constants.ClusterType;
-import com.loadtest.kafkaproducer.constants.InterfaceGroup;
 import com.loadtest.kafkaproducer.constants.InterfaceType;
 import com.loadtest.kafkaproducer.constants.ItextosRuntimeException;
 import com.loadtest.kafkaproducer.constants.MessagePriority;

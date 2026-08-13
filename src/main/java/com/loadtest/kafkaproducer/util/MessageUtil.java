@@ -2,8 +2,8 @@ package com.loadtest.kafkaproducer.util;
 
 import java.util.Map;
 
-import com.loadtest.kafkaproducer.DTO.DeliveryObject;
-import com.loadtest.kafkaproducer.DTO.MessageRequest;
+import com.itextos.beacon.commonlib.message.DeliveryObject;
+import com.itextos.beacon.commonlib.message.MessageRequest;
 import com.loadtest.kafkaproducer.constants.MiddlewareConstant;
 
 

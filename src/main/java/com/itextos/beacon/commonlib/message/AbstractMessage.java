@@ -1,4 +1,4 @@
-package com.loadtest.kafkaproducer.DTO;
+package com.itextos.beacon.commonlib.message;
 
 public abstract class AbstractMessage
         implements

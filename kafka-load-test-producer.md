@@ -218,8 +218,8 @@ The Kafka key is currently `null`.
 The producer uses:
 
 ``` text
-com.loadtest.kafkaproducer.serializer.KeySerializer
-com.loadtest.kafkaproducer.serializer.ValueSerializer
+com.itextos.beacon.commonlib.message.serialize.KeySerializer
+com.itextos.beacon.commonlib.message.serialize.ValueSerializer
 ```
 
 The serializers use Java `ObjectOutputStream`, so the consumer must use
