@@ -1,0 +1,19 @@
+services:
+
+  kafka-load-test-producer:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: kafka-load-test-producer:1.0.0
+
+    container_name: kafka-load-test-producer
+
+    restart: "no"
+
+    env_file:
+      - dev.env
+
+    ports:
+      - "8087:8087"
