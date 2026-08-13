@@ -3,7 +3,7 @@ package com.loadtest.kafkaproducer.service;
 import java.util.concurrent.locks.ReentrantLock;
 
 import com.itextos.beacon.commonlib.message.ProducerRequest;
-import com.loadtest.kafkaproducer.constants.ProducerStatus;
+import com.itextos.beacon.commonlib.constants.ProducerStatus;
 
 public final class ProducerManager {
 

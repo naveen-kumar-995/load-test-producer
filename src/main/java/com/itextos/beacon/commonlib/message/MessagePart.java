@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Map;
 
 import org.json.simple.JSONObject;
-import com.loadtest.kafkaproducer.constants.DateTimeFormat;
+import com.itextos.beacon.commonlib.constants.DateTimeFormat;
 
-import com.loadtest.kafkaproducer.constants.MiddlewareConstant;
+import com.itextos.beacon.commonlib.constants.MiddlewareConstant;
 import com.loadtest.kafkaproducer.util.CommonUtility;
 import com.loadtest.kafkaproducer.util.DateTimeUtility;
 import com.loadtest.kafkaproducer.util.MessageUtil;

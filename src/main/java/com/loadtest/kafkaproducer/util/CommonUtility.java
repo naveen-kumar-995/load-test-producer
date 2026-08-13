@@ -25,9 +25,9 @@ import java.util.StringJoiner;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.loadtest.kafkaproducer.constants.DateTimeFormat;
-import com.loadtest.kafkaproducer.constants.ItextosException;
-import com.loadtest.kafkaproducer.constants.MiddlewareConstant;
+import com.itextos.beacon.commonlib.constants.DateTimeFormat;
+import com.itextos.beacon.commonlib.constants.ItextosException;
+import com.itextos.beacon.commonlib.constants.MiddlewareConstant;
 
 
 public final class CommonUtility

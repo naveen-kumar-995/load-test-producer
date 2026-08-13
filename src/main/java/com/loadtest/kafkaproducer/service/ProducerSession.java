@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import com.itextos.beacon.commonlib.message.ProducerRequest;
 import com.loadtest.kafkaproducer.config.AppConfig;
-import com.loadtest.kafkaproducer.constants.ProducerStatus;
+import com.itextos.beacon.commonlib.constants.ProducerStatus;
 import com.loadtest.kafkaproducer.worker.ProducerWorker;
 
 public final class ProducerSession {

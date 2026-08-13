@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import com.itextos.beacon.commonlib.message.MessagePart;
 import com.itextos.beacon.commonlib.message.MessageRequest;
-import com.loadtest.kafkaproducer.constants.MiddlewareConstant;
+import com.itextos.beacon.commonlib.constants.MiddlewareConstant;
 
 public final class MessageGenerator {
 

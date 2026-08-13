@@ -4,7 +4,7 @@ import java.util.Map;
 
 import com.itextos.beacon.commonlib.message.DeliveryObject;
 import com.itextos.beacon.commonlib.message.MessageRequest;
-import com.loadtest.kafkaproducer.constants.MiddlewareConstant;
+import com.itextos.beacon.commonlib.constants.MiddlewareConstant;
 
 
 public class MessageUtil

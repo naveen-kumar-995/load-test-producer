@@ -8,7 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.itextos.beacon.commonlib.message.ProducerRequest;
-import com.loadtest.kafkaproducer.constants.ProducerStatus;
+import com.itextos.beacon.commonlib.constants.ProducerStatus;
 import com.loadtest.kafkaproducer.service.MessageGenerator;
 import com.loadtest.kafkaproducer.service.ProducerService;
 import com.loadtest.kafkaproducer.service.Statistics;

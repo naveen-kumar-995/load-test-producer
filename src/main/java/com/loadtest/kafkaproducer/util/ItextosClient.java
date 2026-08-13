@@ -2,7 +2,7 @@ package com.loadtest.kafkaproducer.util;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.loadtest.kafkaproducer.constants.ClientLevel;
+import com.itextos.beacon.commonlib.constants.ClientLevel;
 
 
 public class ItextosClient
