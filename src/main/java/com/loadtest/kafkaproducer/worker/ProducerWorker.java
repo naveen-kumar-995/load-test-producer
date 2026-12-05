@@ -16,17 +16,11 @@ import com.loadtest.kafkaproducer.service.TpsRateLimiter;
 
 public final class ProducerWorker implements Runnable {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(ProducerWorker.class);
-
+    private static final Logger log = LoggerFactory.getLogger(ProducerWorker.class);
     private final ProducerService producer;
-
     private final ProducerRequest request;
-
     private final Statistics statistics;
-
     private final TpsRateLimiter rateLimiter;
-
     private final AtomicReference<ProducerStatus> status;
 
     /*
@@ -39,14 +33,7 @@ public final class ProducerWorker implements Runnable {
 
     private final int workerId;
 
-    public ProducerWorker(
-            ProducerService producer,
-            ProducerRequest request,
-            Statistics statistics,
-            TpsRateLimiter rateLimiter,
-            AtomicReference<ProducerStatus> status,
-            AtomicLong messageCounter,
-            int workerId) {
+    public ProducerWorker(ProducerService producer, ProducerRequest request, Statistics statistics, TpsRateLimiter rateLimiter, AtomicReference<ProducerStatus> status, AtomicLong messageCounter, int workerId) {
 
         this.producer = producer;
         this.request = request;
@@ -59,21 +46,10 @@ public final class ProducerWorker implements Runnable {
 
     @Override
     public void run() {
-
-        Thread.currentThread().setName(
-                "kafka-producer-worker-" + workerId);
-
-        log.debug(
-                "Producer worker started. workerId={}, topic={}, maxTps={}, totalMessages={}",
-                workerId,
-                request.getTopic(),
-                request.getMaxTps(),
-                request.getTotalMessages());
-
+        Thread.currentThread().setName("kafka-producer-worker-" + workerId);
+        log.debug("Producer worker started. workerId={}, topic={}, maxTps={}, totalMessages={}", workerId, request.getTopic(), request.getMaxTps(), request.getTotalMessages());
         try {
-
             while (isRunning()) {
-
                 /*
                  * Reserve exactly one message slot.
                  *
@@ -83,12 +59,10 @@ public final class ProducerWorker implements Runnable {
                 if (!reserveMessage()) {
                     break;
                 }
-
                 /*
                  * Global TPS limit shared by all workers.
                  */
                 rateLimiter.acquire();
-
                 /*
                  * Stop could have happened while waiting
                  * for the rate limiter.
@@ -96,91 +70,58 @@ public final class ProducerWorker implements Runnable {
                 if (!isRunning()) {
                     break;
                 }
-
                 ProducerRecord<Object, Object> record;
-
                 try {
-
-                    record = MessageGenerator.next(
-                            request.getTopic(), request.getPayload());
-
+                    record = MessageGenerator.next(request.getTopic(), request.getPayload(), request.getObjectType());
                 } catch (Exception e) {
-
                     statistics.incrementFailure();
-
-                    log.error(
-                            "Failed to generate message. workerId={}",
-                            workerId,
-                            e);
-
+                    log.error("Failed to generate message. workerId={}", workerId, e);
                     continue;
                 }
 
                 if (record == null) {
-
                     statistics.incrementFailure();
-
-                    log.error(
-                            "MessageGenerator returned null. workerId={}",
-                            workerId);
-
+                    log.error("MessageGenerator returned null. workerId={}", workerId);
                     continue;
                 }
 
                 send(record);
             }
-
         } catch (Throwable e) {
-
             /*
              * Do not allow worker exceptions to disappear.
              */
             statistics.incrementFailure();
-
-            log.error(
-                    "Producer worker failed. workerId={}",
-                    workerId,
-                    e);
-
-            status.compareAndSet(
-                    ProducerStatus.RUNNING,
-                    ProducerStatus.FAILED);
-
+            log.error("Producer worker failed. workerId={}", workerId, e);
+            status.compareAndSet(ProducerStatus.RUNNING, ProducerStatus.FAILED);
         } finally {
-
-            log.debug(
-                    "Producer worker stopped. workerId={}",
-                    workerId);
+            log.debug("Producer worker stopped. workerId={}", workerId);
         }
     }
 
     /**
      * Atomically reserves one message slot.
-     *
+     * <p>
      * Example:
-     *
+     * <p>
      * totalMessages = 1,000,000
-     *
+     * <p>
      * Multiple virtual threads can call this method concurrently,
      * but only exactly 1,000,000 reservations are allowed.
      */
     private boolean reserveMessage() {
 
-        final long totalMessages =
-                request.getTotalMessages();
+        final long totalMessages = request.getTotalMessages();
 
         while (true) {
 
-            long current =
-                    messageCounter.get();
+            long current = messageCounter.get();
 
             if (current >= totalMessages) {
                 return false;
             }
 
-            if (messageCounter.compareAndSet(
-                    current,
-                    current + 1)) {
+            if (messageCounter.compareAndSet(current, current + 1)) {
 
                 return true;
             }
@@ -194,21 +135,19 @@ public final class ProducerWorker implements Runnable {
 
     /**
      * Sends the Kafka record asynchronously.
-     *
+     * <p>
      * KafkaProducer.send() does not block waiting for
      * the broker response.
      */
-    private void send(
-            ProducerRecord<Object, Object> record) {
+    private void send(ProducerRecord<Object, Object> record) {
 
         try {
-            producer.send(record.topic() , null , record.value());
+            producer.send(record.topic(), null, record.value());
             /*
              * This represents a message successfully handed
              * to KafkaProducer's internal buffer.
              */
             statistics.incrementSent();
-
         } catch (Exception e) {
             statistics.incrementFailure();
             log.error("Kafka producer.send() failed. workerId={}, topic={}", workerId, record.topic(), e);

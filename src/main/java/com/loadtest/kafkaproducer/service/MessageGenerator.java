@@ -1,7 +1,9 @@
 package com.loadtest.kafkaproducer.service;
 
+import java.util.Date;
 import java.util.concurrent.atomic.AtomicLong;
 
+import com.itextos.beacon.commonlib.message.SubmissionObject;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import com.itextos.beacon.commonlib.message.MessagePart;
 import com.itextos.beacon.commonlib.message.MessageRequest;
@@ -13,25 +15,39 @@ public final class MessageGenerator {
             new AtomicLong();
 
     public static ProducerRecord<Object,Object> next(
-            String topic, String payload) throws Exception {
+            String topic, String payload, String objectTYpe) throws Exception {
 
 
-        MessageRequest messageRequest = new MessageRequest(payload);
+        if(objectTYpe == null || objectTYpe.isEmpty() || objectTYpe.equalsIgnoreCase("MessageRequest")) {
+            MessageRequest messageRequest = new MessageRequest(payload);
 
+            messageRequest.setBaseMessageId(generateMessageId());
+            messageRequest.setFileId(generateMessageId());
 
-        messageRequest.setBaseMessageId(generateMessageId());
-        messageRequest.setFileId(generateMessageId());
+            for (MessagePart messagePart : messageRequest.getMessageParts()) {
+                String msg_id = generateMessageId();
+                messagePart.putValueExt(MiddlewareConstant.MW_MESSAGE_ID, msg_id);
+            }
 
-        for(MessagePart messagePart : messageRequest.getMessageParts())
-        {
+            return new ProducerRecord<>(
+                    topic,
+                    null,
+                    messageRequest);
+        } else if (objectTYpe.equalsIgnoreCase("SubmissionObject")) {
+            SubmissionObject submissionObject = new SubmissionObject(payload);
+            submissionObject.setFileId(generateMessageId());
             String msg_id = generateMessageId();
-            messagePart.putValueExt(MiddlewareConstant.MW_MESSAGE_ID, msg_id);
+            submissionObject.setBaseMessageId(msg_id);
+            submissionObject.setMessageId(msg_id);
+            submissionObject.setMessageReceivedTime(new Date());
+            submissionObject.setMessageReceivedDate(new Date());
+            return new ProducerRecord<>(
+                    topic,
+                    null,
+                    submissionObject);
         }
+        return null;
 
-        return new ProducerRecord<>(
-                topic,
-                null,
-                messageRequest);
     }
 
     /**

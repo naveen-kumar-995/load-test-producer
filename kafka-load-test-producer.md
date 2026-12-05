@@ -299,6 +299,7 @@ curl -X POST http://localhost:8085/producer/start   -H "Content-Type: applicatio
     "totalMessages": 1000000,
     "maxTps": 50000,
     "threads": 64,
+    "objectType": "SubmissionObject",
     "payload": "LOAD_TEST_MESSAGE"
   }'
 ```

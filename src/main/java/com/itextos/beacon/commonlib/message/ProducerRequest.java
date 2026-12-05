@@ -2,10 +2,10 @@ package com.itextos.beacon.commonlib.message;
 public class ProducerRequest {
 
     private String topic;
-
     private String payload;
-
     private long totalMessages;
+    private String objectType;
+
 
     public String getTopic() {
         return topic;
@@ -51,12 +51,22 @@ public class ProducerRequest {
 
     private int threads;
 
-    public ProducerRequest(String topic, String payload, long totalMessages, int maxTps, int threads) {
+    public String getObjectType() {
+        return objectType;
+    }
+
+    public void setObjectType(String objectType) {
+        this.objectType = objectType;
+    }
+
+
+    public ProducerRequest(String topic, String payload, long totalMessages, int maxTps, int threads, String objectType) {
         this.topic = topic;
         this.payload = payload;
         this.totalMessages = totalMessages;
         this.maxTps = maxTps;
         this.threads = threads;
+        this.objectType = objectType;
     }
 
     public ProducerRequest() {
