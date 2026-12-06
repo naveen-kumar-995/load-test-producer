@@ -3,6 +3,7 @@ package com.loadtest.kafkaproducer.service;
 import java.util.Date;
 import java.util.concurrent.atomic.AtomicLong;
 
+import com.itextos.beacon.commonlib.message.DeliveryObject;
 import com.itextos.beacon.commonlib.message.SubmissionObject;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import com.itextos.beacon.commonlib.message.MessagePart;
@@ -45,6 +46,18 @@ public final class MessageGenerator {
                     topic,
                     null,
                     submissionObject);
+        } else if (objectTYpe.equalsIgnoreCase("DeliveryObject")) {
+            DeliveryObject deliveryObject = new DeliveryObject(payload);
+            deliveryObject.setFileId(generateMessageId());
+            String msg_id = generateMessageId();
+            deliveryObject.setBaseMessageId(msg_id);
+            deliveryObject.setMessageId(msg_id);
+            deliveryObject.setMessageActualReceivedTime(new Date());
+            deliveryObject.setMessageReceivedDate(new Date());
+            return new ProducerRecord<>(
+                    topic,
+                    null,
+                    deliveryObject);
         }
         return null;
 
